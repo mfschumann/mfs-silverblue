@@ -125,7 +125,7 @@ modules:
     install:
       - AppIndicator and KStatusNotifierItem Support
       - 4839 # Clipboard History
-      - Bilingual App Search
+      - Multilingual App Search
       - Dash to Panel
       - Just Perfection
       - Night Theme Switcher
