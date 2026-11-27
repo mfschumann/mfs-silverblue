@@ -7,7 +7,7 @@ description: This is my personal OS image.
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/ublue-os/kinoite-main
-image-version: 44 # latest is also supported if you want new updates ASAP
+image-version: 45 # latest is also supported if you want new updates ASAP
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -37,9 +37,11 @@ modules:
         - atim/starship
       files:
         - https://packages.microsoft.com/yumrepos/vscode/config.repo
+        - nextcloud-office.repo
+      keys:
+        - https://download.nextcloud.com/office/repo/nextcloud-office.asc
     install:
       packages:
-        - micro
         - starship
         - fish
         - podman-compose
@@ -61,19 +63,22 @@ modules:
         - ripgrep
         - wireshark
         - flatpak-builder
-        - tealdeer
         - virt-viewer
         - hcloud
-        - gitui
-        - gh
         - chezmoi
         - p7zip
         - korganizer
+        - btop
     remove:
       packages:
         - firefox
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
         - toolbox
+
+  - type: script
+    scripts:
+      - install-pixi.sh
+    
 
   - type: default-flatpaks
     configurations:
