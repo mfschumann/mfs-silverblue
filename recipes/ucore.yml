@@ -51,6 +51,7 @@ modules:
         - podlet
         - nfs-utils
         - ripgrep
+        - ncurses-term
     remove:
       packages:
         - toolbox
